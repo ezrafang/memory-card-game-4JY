@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記憶卡片遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>記憶卡片遊戲</h1>
+
+        <!-- 關卡選擇畫面 -->
+        <div class="level-select" id="level-select">
+            <h2>選擇關卡</h2>
+            <div class="level-buttons">
+                <button class="level-btn" data-level="1">
+                    <span class="level-number">1</span>
+                    <span class="level-size">2 x 2</span>
+                    <span class="level-lock" id="lock-1"></span>
+                </button>
+                <button class="level-btn locked" data-level="2">
+                    <span class="level-number">2</span>
+                    <span class="level-size">2 x 3</span>
+                    <span class="level-lock" id="lock-2">🔒</span>
+                </button>
+                <button class="level-btn locked" data-level="3">
+                    <span class="level-number">3</span>
+                    <span class="level-size">3 x 4</span>
+                    <span class="level-lock" id="lock-3">🔒</span>
+                </button>
+                <button class="level-btn locked" data-level="4">
+                    <span class="level-number">4</span>
+                    <span class="level-size">4 x 4</span>
+                    <span class="level-lock" id="lock-4">🔒</span>
+                </button>
+                <button class="level-btn locked" data-level="5">
+                    <span class="level-number">5</span>
+                    <span class="level-size">4 x 5</span>
+                    <span class="level-lock" id="lock-5">🔒</span>
+                </button>
+                <button class="level-btn locked" data-level="6">
+                    <span class="level-number">6</span>
+                    <span class="level-size">5 x 6</span>
+                    <span class="level-lock" id="lock-6">🔒</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 遊戲畫面 -->
+        <div class="game-screen" id="game-screen" style="display: none;">
+            <div class="game-info">
+                <span class="level-display">關卡 <span id="current-level">1</span></span>
+                <span class="moves-display">移動: <span id="moves">0</span> / <span id="max-moves">8</span></span>
+                <span>配對: <span id="pairs">0</span> / <span id="total-pairs">2</span></span>
+            </div>
+            <div class="game-board" id="game-board"></div>
+            <div class="game-buttons">
+                <button id="back-btn">返回選單</button>
+                <button id="restart-btn">重新開始</button>
+            </div>
+        </div>
+
+        <!-- 過關畫面 -->
+        <div class="win-screen" id="win-screen" style="display: none;">
+            <div class="fireworks-container" id="fireworks-container"></div>
+            <div class="win-content">
+                <h2>太棒了！</h2>
+                <p>你完成了關卡 <span id="win-level">1</span>！</p>
+                <p>使用了 <span id="win-moves">0</span> 次移動</p>
+                <div class="win-buttons">
+                    <button id="next-level-btn">下一關</button>
+                    <button id="replay-btn">再玩一次</button>
+                    <button id="menu-btn">返回選單</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 失敗畫面 -->
+        <div class="lose-screen" id="lose-screen" style="display: none;">
+            <div class="lose-content">
+                <h2>加油！</h2>
+                <div class="encourage-face">💪😊</div>
+                <p>移動次數用完了</p>
+                <p>你可以的，再試一次吧！</p>
+                <div class="lose-buttons">
+                    <button id="retry-btn">再試一次</button>
+                    <button id="lose-menu-btn">返回選單</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
